@@ -1,0 +1,244 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+    --terracotta: #A04000;
+    --umber: #D35400;
+    --harvest: #E67E22;
+    --autumn-gold: #F39C12;
+    --paper: #FBFCFC;
+    --ink: #2C3E50;
+    --stone: #7F8C8D;
+    --leaf-muted: #D5DBDB;
+    --glass-white: rgba(255, 255, 255, 0.9);
+    --transition-smooth: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* Typography Overrides */
+code,
+.diagram-label {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 3rem;
+}
+
+/* Hero Section - Autumnal Engineering */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #FDEBD0 0%, #FBFCFC 100%);
+    position: relative;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 15vh;
+    background: linear-gradient(to top, var(--paper), transparent);
+}
+
+.hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0.6rem 1.2rem;
+    background: rgba(160, 64, 0, 0.08);
+    color: var(--terracotta);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border-radius: 4px;
+    border-left: 4px solid var(--terracotta);
+    margin-bottom: 2rem;
+}
+
+.hero-title {
+    font-size: 5rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 2.5rem;
+}
+
+.hero-title span {
+    color: var(--terracotta);
+}
+
+/* Section Architecture */
+.section {
+    padding: 12rem 0;
+    min-height: 100vh;
+}
+
+.section-alt {
+    background-color: white;
+    border-top: 1px solid #f2f2f2;
+    border-bottom: 1px solid #f2f2f2;
+}
+
+h2 {
+    font-size: 3.5rem;
+    margin-bottom: 2rem;
+    font-weight: 800;
+    color: var(--ink);
+    position: relative;
+    display: inline-block;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 60px;
+    height: 6px;
+    background: var(--autumn-gold);
+}
+
+.section-desc {
+    font-size: 1.25rem;
+    color: var(--stone);
+    max-width: 850px;
+    margin-bottom: 5rem;
+}
+
+/* Technical Cards */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 3rem;
+}
+
+.card {
+    background: white;
+    padding: 4rem;
+    border-radius: 2px;
+    border: 1px solid #eee;
+    box-shadow: 20px 20px 0px rgba(160, 64, 0, 0.03);
+    transition: var(--transition-smooth);
+}
+
+.card:hover {
+    transform: translate(-10px, -10px);
+    box-shadow: 30px 30px 0px rgba(160, 64, 0, 0.06);
+    border-color: var(--terracotta);
+}
+
+.card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    color: var(--terracotta);
+}
+
+/* UML Container Specialist */
+.uml-showcase {
+    width: 100%;
+    background: #fff;
+    border: 1px solid #f0f0f0;
+    padding: 4rem;
+    margin: 4rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.uml-showcase::before {
+    content: 'UML ARCHITECTURE SCHEMA';
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-family: 'Fira Code';
+    font-size: 0.65rem;
+    color: var(--leaf-muted);
+    letter-spacing: 2px;
+}
+
+/* Nav Dots - Professional Vertical */
+.nav-dots {
+    position: fixed;
+    left: 3rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background: var(--leaf-muted);
+    margin: 20px 0;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.dot.active {
+    background: var(--terracotta);
+    transform: scale(2);
+}
+
+/* Technical Blocks */
+.spec-box {
+    background: var(--paper);
+    padding: 2rem;
+    border-right: 5px solid var(--terracotta);
+    margin: 2rem 0;
+}
+
+.spec-box h4 {
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    color: var(--terracotta);
+}
+
+/* Animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+footer {
+    padding: 8rem 0;
+    background: var(--terracotta);
+    color: white;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .nav-dots {
+        display: none;
+    }
+
+    .hero-title {
+        font-size: 3.5rem;
+    }
+}

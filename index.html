@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Engineering Software Architecture: Full Lifecycle Modeling & UML Infrastructure.">
+    <title>Software Engineering | High-Fidelity Architecture Showcase</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <nav class="nav-dots">
+        <div class="dot active" data-target="hero"></div>
+        <div class="dot" data-target="functional"></div>
+        <div class="dot" data-target="infrastructure"></div>
+        <div class="dot" data-target="modeling-deep"></div>
+        <div class="dot" data-target="components"></div>
+        <div class="dot" data-target="data-model"></div>
+    </nav>
+
+    <!-- Hero: Autumn Engineering Vision -->
+    <header class="hero" id="hero">
+        <div class="container hero-content">
+            <span class="hero-label">Architecture & Systems Design</span>
+            <h1 class="hero-title">Ingeniería de <span>Ecosistemas</span> de Software</h1>
+            <p class="section-desc">
+                Modelado integral de arquitecturas distribuidas. Un despliegue técnico que abarca desde la captura de
+                requerimientos funcionales hasta la infraestructura física Tier-3, validado mediante ingeniería de
+                usabilidad avanzada.
+            </p>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Phase 1: Functional Engineering -->
+        <section id="functional" class="section">
+            <div class="container reveal">
+                <span class="hero-label">01. Discovery Funcional</span>
+                <h2>Captura de Requerimientos Core</h2>
+                <p class="section-desc">El proyecto "Librería Virtual" se fundamenta en la transformación de objetivos
+                    de negocio tácticos en restricciones de diseño de alto nivel. Sin una base de requerimientos sólida,
+                    la arquitectura carece de propósito.</p>
+
+                <div class="grid">
+                    <div class="card">
+                        <h3>Ontología del Negocio</h3>
+                        <p style="font-size: 0.95rem; color: var(--stone);">Desglose sistémico de las funcionalidades
+                            críticas operadas en el backend y frontend:</p>
+                        <ul style="list-style: none; margin-top: 2rem;">
+                            <li
+                                style="margin-bottom: 1.2rem; border-left: 3px solid var(--terracotta); padding-left: 1rem;">
+                                <strong>Transaccionalidad Omnicanal:</strong> Soporte para órdenes de compra y pagos con
+                                tarjeta mediante flujos asíncronos.
+                            </li>
+                            <li
+                                style="margin-bottom: 1.2rem; border-left: 3px solid var(--terracotta); padding-left: 1rem;">
+                                <strong>Persistencia de Estado (Wishlist):</strong> Almacenamiento perimetral de
+                                preferencias para reconexión de sesión.
+                            </li>
+                            <li style="border-left: 3px solid var(--terracotta); padding-left: 1rem;">
+                                <strong>Moderación de Feedback:</strong> Motor de filtrado de reseñas para control de
+                                integridad de marca.
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Métricas de Validación</h3>
+                        <div class="spec-box">
+                            <h4>Protocolos de Excepción</h4>
+                            <p style="font-size: 0.85rem;">Si la logística excede el T+5 (5 días hábiles), se activa un
+                                trigger de reembolso automático y cierre de orden en la capa de datos.</p>
+                        </div>
+                        <div class="tech-block" style="background: var(--terracotta); color: white;">
+                            <span class="diagram-label">SLA (Service Level Agreement)</span>
+                            <div style="font-size: 2rem; font-weight: 800; margin: 0.5rem 0;">99.98%</div>
+                            <p style="font-size: 0.7rem; opacity: 0.8;">Disponibilidad mínima requerida para el motor de
+                                pagos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 2: UML Activity (Registration/Login) -->
+        <section id="infrastructure" class="section section-alt">
+            <div class="container reveal">
+                <span class="hero-label">02. Flujos de Actividad</span>
+                <h2>Modelado Dinámico de Estados</h2>
+                <p class="section-desc">Recreación del flujo lógico para el registro de usuarios especializados vs.
+                    ocasionales, integrando validación de pasarela de pago externa.</p>
+
+                <div class="uml-showcase">
+                    <svg viewBox="0 0 800 500" style="width: 100%; height: auto;">
+                        <defs>
+                            <marker id="arrow-autumn" markerWidth="10" markerHeight="7" refX="0" refY="3.5"
+                                orient="auto">
+                                <polygon points="0 0, 10 3.5, 0 7" fill="#A04000" />
+                            </marker>
+                        </defs>
+                        <!-- Headers -->
+                        <rect x="0" y="0" width="266" height="40" fill="#fdf2e9" stroke="#eee" />
+                        <text x="133" y="25" text-anchor="middle" font-weight="800" fill="#A04000"
+                            font-size="12">USUARIO CLIENTE</text>
+                        <rect x="266" y="0" width="266" height="40" fill="#fdf2e9" stroke="#eee" />
+                        <text x="400" y="25" text-anchor="middle" font-weight="800" fill="#A04000" font-size="12">CORE
+                            SYSTEM</text>
+                        <rect x="532" y="0" width="268" height="40" fill="#fdf2e9" stroke="#eee" />
+                        <text x="666" y="25" text-anchor="middle" font-weight="800" fill="#A04000" font-size="12">BANCO
+                            / GATEWAY</text>
+
+                        <!-- Lines -->
+                        <line x1="266" y1="40" x2="266" y2="480" stroke="#eee" />
+                        <line x1="532" y1="40" x2="532" y2="480" stroke="#eee" />
+
+                        <!-- Start -->
+                        <circle cx="133" cy="80" r="10" fill="#2C3E50" />
+                        <path d="M133 90 L133 120" stroke="#A04000" fill="none" marker-end="url(#arrow-autumn)" />
+
+                        <!-- Step 1 -->
+                        <rect x="53" y="120" width="160" height="40" rx="20" fill="white" stroke="#A04000" />
+                        <text x="133" y="145" text-anchor="middle" font-size="11">Ingresar Datos Registro</text>
+
+                        <path d="M213 140 L320 140" stroke="#A04000" fill="none" marker-end="url(#arrow-autumn)" />
+
+                        <!-- System Check -->
+                        <rect x="320" y="120" width="160" height="40" rx="4" fill="white" stroke="#2C3E50" />
+                        <text x="400" y="145" text-anchor="middle" font-size="11">Validación de Perfil</text>
+
+                        <path d="M400 160 L400 200" stroke="#A04000" fill="none" marker-end="url(#arrow-autumn)" />
+
+                        <!-- Decision -->
+                        <polygon points="400,200 440,240 400,280 360,240" fill="white" stroke="#A04000" />
+                        <text x="400" y="245" text-anchor="middle" font-size="9" font-weight="800"
+                            fill="#A04000">OK?</text>
+
+                        <!-- Error Back -->
+                        <path d="M360 240 L133 240 L133 160" stroke="#stone" fill="none" marker-end="url(#arrow-autumn)"
+                            stroke-dasharray="4" />
+                        <text x="210" y="235" font-size="10" fill="#stone">Invalido</text>
+
+                        <!-- To Bank -->
+                        <path d="M440 240 L600 240 L600 280" stroke="#A04000" fill="none"
+                            marker-end="url(#arrow-autumn)" />
+                        <text x="520" y="235" font-size="10" fill="#terracotta">Válido -> Pago</text>
+
+                        <rect x="520" y="280" width="160" height="40" rx="4" fill="#fafafa" stroke="#A04000" />
+                        <text x="600" y="305" text-anchor="middle" font-size="11">Validar Tarjeta</text>
+
+                        <path d="M520 300 L400 300 L400 360" stroke="#A04000" fill="none"
+                            marker-end="url(#arrow-autumn)" />
+
+                        <rect x="320" y="360" width="160" height="40" rx="10" fill="#2C3E50" stroke="none" />
+                        <text x="400" y="385" text-anchor="middle" fill="white" font-size="11">Registro Exitoso</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 3: UML Sequence & Deployment -->
+        <section id="modeling-deep" class="section">
+            <div class="container reveal">
+                <span class="hero-label">03. Arquitectura de Interacción</span>
+                <h2>Diagrama de Secuencia y Despliegue Físico</h2>
+                <p class="section-desc">Modelado de la latencia y el orden de ejecución entre las entidades Client,
+                    System, Bank y Transport. Abstraemos el hardware mediante diagramas de despliegue Tier-3.</p>
+
+                <div class="grid">
+                    <div class="card">
+                        <h3>Secuencia Transaccional</h3>
+                        <div class="tech-block" style="border-left-color: var(--harvest);">
+                            <p style="font-size: 0.9rem;">1. **Cliente** -> Agrega Libros (Bucle de Selección).</p>
+                            <p style="font-size: 0.9rem;">2. **Biblioteca** -> Solicita Pago al **Banco**.</p>
+                            <p style="font-size: 0.9rem;">3. **Banco** -> Notifica Transacción Exitosa.</p>
+                            <p style="font-size: 0.9rem;">4. **Administrador** -> Alista Pedido.</p>
+                            <p style="font-size: 0.9rem;">5. **Transporte** -> Verifica datos y entrega.</p>
+                        </div>
+                        <p style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--stone);">Este flujo garantiza que
+                            la administración solo intervenga una vez que el gateway financiero ha asegurado los fondos,
+                            minimizando riesgos operativos.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Despliegue Tier-3 (Physical)</h3>
+                        <svg viewBox="0 0 400 300" style="width: 100%; height: auto;">
+                            <!-- FirewallNode -->
+                            <rect x="150" y="20" width="100" height="60" rx="4" fill="white" stroke="#A04000"
+                                stroke-width="2" />
+                            <text x="200" y="55" text-anchor="middle" font-weight="800" font-size="10">FIREWALL
+                                L7</text>
+
+                            <line x1="200" y1="80" x2="200" y2="120" stroke="#eee" stroke-width="4" />
+
+                            <!-- LocalNet -->
+                            <rect x="50" y="120" width="300" height="30" rx="15" fill="#fdf2e9" />
+                            <text x="200" y="140" text-anchor="middle" font-size="9" letter-spacing="1">NETWORK LOCAL
+                                (BACKBONE)</text>
+
+                            <line x1="100" y1="150" x2="100" y2="190" stroke="#eee" stroke-width="4" />
+                            <line x1="300" y1="150" x2="300" y2="190" stroke="#eee" stroke-width="4" />
+
+                            <!-- Servers -->
+                            <rect x="50" y="190" width="100" height="70" rx="4" fill="#2C3E50" />
+                            <text x="100" y="220" text-anchor="middle" fill="white" font-size="9">Primary Server</text>
+                            <text x="100" y="240" text-anchor="middle" fill="#harvest"
+                                font-size="8">Spring/JDBC/Auth</text>
+
+                            <rect x="250" y="190" width="100" height="70" rx="4" fill="white" stroke="#stone" />
+                            <text x="300" y="220" text-anchor="middle" font-size="9">Workstation</text>
+                            <text x="300" y="240" text-anchor="middle" fill="#stone" font-size="8">Management CLI</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 4: UML Components & MVC -->
+        <section id="components" class="section section-alt">
+            <div class="container reveal">
+                <span class="hero-label">04. Lógica de Componentes</span>
+                <h2>Modelado MVC e Integración DAO</h2>
+                <p class="section-desc">Implementación del patrón de diseño para el desacoplamiento de la persistencia
+                    de datos. Se definen interfaces claras para la gestión de la entidad "Libro" mediante JDBC y Spring
+                    Framework.</p>
+
+                <div class="uml-showcase">
+                    <svg viewBox="0 0 800 300" style="width: 100%; height: auto;">
+                        <!-- Controller -->
+                        <rect x="50" y="50" width="200" height="80" rx="2" fill="white" stroke="#A04000" />
+                        <rect x="50" y="50" width="200" height="20" fill="#fdf2e9" />
+                        <text x="150" y="65" text-anchor="middle" font-weight="800"
+                            font-size="10">&lt;&lt;controlador&gt;&gt;</text>
+                        <text x="150" y="90" text-anchor="middle" font-size="10">ControlarDetallesLibro</text>
+
+                        <!-- Interface -->
+                        <rect x="300" y="50" width="200" height="80" rx="2" fill="white" stroke="#2C3E50" />
+                        <rect x="300" y="50" width="200" height="20" fill="#eee" />
+                        <text x="400" y="65" text-anchor="middle" font-weight="800"
+                            font-size="10">&lt;&lt;Interfaz&gt;&gt;</text>
+                        <text x="400" y="90" text-anchor="middle" font-size="10">LibroDao</text>
+
+                        <!-- Implementation -->
+                        <rect x="550" y="50" width="200" height="80" rx="2" fill="#2C3E50" stroke="none" />
+                        <rect x="550" y="50" width="200" height="20" fill="rgba(255,255,255,0.1)" />
+                        <text x="650" y="65" text-anchor="middle" font-weight="800" font-size="10"
+                            fill="white">Jdbc</text>
+                        <text x="650" y="95" text-anchor="middle" fill="white" font-size="10">EcontrarByID()</text>
+                        <text x="650" y="115" text-anchor="middle" fill="white" font-size="10">EcontrarByTitulo()</text>
+
+                        <!-- Links -->
+                        <path d="M250 90 L300 90" stroke="#A04000" stroke-dasharray="4"
+                            marker-end="url(#arrow-autumn)" />
+                        <path d="M500 90 L550 90" stroke="#A04000" marker-end="url(#arrow-autumn)" />
+
+                        <text x="275" y="80" text-anchor="middle" font-size="8">depende</text>
+                        <text x="525" y="80" text-anchor="middle" font-size="8">implementa</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 5: UML Class Diagram & Logic -->
+        <section id="data-model" class="section">
+            <div class="container reveal">
+                <span class="hero-label">05. Estructura de Datos</span>
+                <h2>Diagrama de Clases & Ontología</h2>
+                <p class="section-desc">Análisis exhaustivo de las entidades y su multiplicidad relacional. La lógica de
+                    negocio se materializa en métodos específicos de validación y cálculo de impuestos.</p>
+
+                <div class="grid">
+                    <div class="card">
+                        <h3>Gestión de Entidades</h3>
+                        <div class="spec-box">
+                            <h4>Clase: Clientes</h4>
+                            <p style="font-size: 0.85rem; color: var(--terracotta);">Metodos: CambiarContraseña(),
+                                ValidarTarjeta(), ConsultarSaldo().</p>
+                            <p style="font-size: 0.8rem; margin-top: 1rem;">Multiplicidad: **1 -> posee -> 1..N**
+                                Tarjetas.</p>
+                        </div>
+                        <div class="spec-box" style="border-right-color: var(--harvest);">
+                            <h4>Clase: Pedidos</h4>
+                            <p style="font-size: 0.85rem; color: var(--terracotta);">Metodos: ConfirmarPedido(),
+                                CalcularTotal(), EjecutarEnvio().</p>
+                            <p style="font-size: 0.8rem; margin-top: 1rem;">Multiplicidad: **1 -> se manda en -> 1..N**
+                                Envios.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Relaciones del Domino</h3>
+                        <p style="font-size: 0.95rem;">El sistema emplea una arquitectura relacional estricta donde:</p>
+                        <ul style="list-style: none; margin-top: 1.5rem;">
+                            <li style="margin-bottom: 1rem;">• **Libros** se dividen por **Especialidades (1..N)**.</li>
+                            <li style="margin-bottom: 1rem;">• **LineasPedido** actúan como tabla pivot entre Facturas y
+                                Ejemplares para prevenir colisiones de stock.</li>
+                            <li>• **Envios** mantienen un ID de Tracking asíncrono para trazabilidad externa.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <h2 style="font-size: 1.5rem; color: white;">Software Engineering Excellence</h2>
+            <p style="font-size: 0.85rem; color: rgba(255,255,255,0.7); margin-top: 1rem;">UML Infrastructure • 3-Tier
+                Deployment • Interaction Engineering</p>
+            <p style="font-size: 0.75rem; color: rgba(255,255,255,0.5); margin-top: 2rem;">&copy; 2026 Ingeniería de
+                Sistemas de Software</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Reveal Engine
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    const dots = document.querySelectorAll('.dot');
+                    dots.forEach(dot => {
+                        dot.classList.remove('active');
+                        if (dot.dataset.target === entry.target.id) {
+                            dot.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.reveal, section').forEach(el => observer.observe(el));
+
+        // Smooth Scroll Implementation
+        document.querySelectorAll('.dot').forEach(dot => {
+            dot.addEventListener('click', () => {
+                const target = document.getElementById(dot.dataset.target);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
